@@ -4,8 +4,6 @@
   import { mountGenerativeBackground } from '../gl/background';
   import ThemeToggle from '../lib/components/ThemeToggle.svelte';
   import wordmark from '../../public/done.svg?raw';
-
-  // Works collection — imported directly (SvelteKit has no content collections)
   import { works } from '../lib/works';
 
   let canvas;
@@ -16,6 +14,10 @@
     }
   });
 </script>
+
+<svelte:head>
+  <title>blue red + purple — design studio</title>
+</svelte:head>
 
 <!-- Generative-mode background -->
 <div class="gen-bg" aria-hidden="true">
@@ -54,6 +56,25 @@
     0 → 1 — Bringing ideas to life through thoughtful design and technology.<br>
     1+ — Helping brands grow through continued creativity, refinement, and evolution.
   </p>
+</section>
+
+<!-- Works preview -->
+<section id="works" class="band" data-section="05">
+  <p class="band__index font-mono">(05)</p>
+  <h2 class="band__title">Selected works</h2>
+  <ul class="works-list">
+    {#each works.slice(0, 6) as w}
+      <li>
+        <a class="works-list__row" href="/works/{w.slug}">
+          <span class="works-list__title">{w.title}</span>
+          <span class="works-list__cat font-mono ttu tracked f7">{w.category}</span>
+        </a>
+      </li>
+    {/each}
+  </ul>
+  <a class="works-see-all font-mono ttu tracked f7" href="/works">
+    See all ({works.length}) →
+  </a>
 </section>
 
 <!-- Contacts -->
@@ -188,6 +209,49 @@
     text-transform: none;
   }
   .contact-link:hover {
+    color: #00a95c;
+  }
+
+  .works-list {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+  }
+  .works-list__row {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 1rem;
+    padding: 0.6rem 0;
+    border-top: 1px solid var(--line);
+    text-decoration: none;
+    color: var(--ink);
+    transition: color 0.2s var(--ease);
+  }
+  .works-list__row:hover {
+    color: #00a95c;
+  }
+  .works-list__title {
+    font-family: var(--font-display);
+    font-weight: var(--wght-display);
+    font-size: clamp(1.2rem, 3vw, 2rem);
+    letter-spacing: var(--tracking-display);
+  }
+  .works-list__cat {
+    color: var(--ink-3);
+    transition: color 0.2s var(--ease);
+  }
+  .works-list__row:hover .works-list__cat {
+    color: inherit;
+  }
+  .works-see-all {
+    display: inline-block;
+    margin-top: 1.4rem;
+    text-decoration: none;
+    color: var(--ink-2);
+    transition: color 0.2s var(--ease);
+  }
+  .works-see-all:hover {
     color: #00a95c;
   }
 </style>

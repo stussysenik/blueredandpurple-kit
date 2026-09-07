@@ -26,6 +26,12 @@
   });
 </script>
 
+<svelte:head>
+  <title>Works — blue red + purple</title>
+</svelte:head>
+
+<a class="back-link font-mono ttu tracked f7" href="/">← Back to home</a>
+
 <main class="index" style="--ghost-bg: {ghostUrl}">
   <span class="index__ghost" aria-hidden="true" style="background-image: {ghostUrl}"></span>
 
@@ -61,6 +67,22 @@
     clip: rect(0 0 0 0);
     white-space: nowrap;
     border: 0;
+  }
+
+  .back-link {
+    position: fixed;
+    top: var(--chrome-inset);
+    left: calc(var(--edge) + 8rem);
+    z-index: 4;
+    text-decoration: none;
+    color: var(--ink-2);
+    transition: color 0.2s var(--ease);
+    mix-blend-mode: difference;
+    color: #fff;
+    opacity: 0.6;
+  }
+  .back-link:hover {
+    opacity: 1;
   }
 
   .index {

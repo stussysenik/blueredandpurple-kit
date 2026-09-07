@@ -28,6 +28,10 @@
   let blueLight = $derived(work?.palette?.[1] ?? 'var(--work-accent)');
 </script>
 
+<svelte:head>
+  <title>{work?.title ?? 'Work'} — blue red + purple</title>
+</svelte:head>
+
 {#if work}
   <!-- Archived case-study copy (former narrative prose archived in frontmatter comment) -->
   <main class="site" style="--work-accent:{blue};--blue-2:{blueLight}">
@@ -57,6 +61,7 @@
     {:else}
       <!-- Generic work page for other works -->
       <div class="work-page">
+        <img class="work-page__image" src={work.image} alt={work.title} />
         <h1 class="work-page__title">{work.title}</h1>
         <p class="work-page__summary">{work.summary}</p>
         {#if work.mechanic}
@@ -65,6 +70,7 @@
       </div>
     {/if}
   </main>
+  <a class="back-link font-mono ttu tracked f7" href="/works">← Back to works</a>
 {/if}
 
 <style>
@@ -167,5 +173,27 @@
     font-size: var(--type-label);
     color: var(--ink-2);
     margin-top: 1rem;
+  }
+  .work-page__image {
+    width: 100%;
+    height: auto;
+    border-radius: 0.3rem;
+    margin-bottom: 2rem;
+    aspect-ratio: 16 / 9;
+    object-fit: cover;
+  }
+
+  .back-link {
+    position: relative;
+    z-index: 1;
+    display: block;
+    padding: 1.5rem var(--edge) 3rem;
+    text-decoration: none;
+    color: var(--ink-2);
+    border-top: 1px solid var(--line);
+    transition: color 0.2s var(--ease);
+  }
+  .back-link:hover {
+    color: #00a95c;
   }
 </style>

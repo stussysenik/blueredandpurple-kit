@@ -7,6 +7,10 @@
   import '../styles/modes/brutal.css';
   import '../styles/modes/clay.css';
   import '../styles/modes/generative.css';
+  import Nav from '../lib/components/Nav.svelte';
+  import Footer from '../lib/components/Footer.svelte';
 </script>
 
+<Nav />
 <slot />
+<Footer />
