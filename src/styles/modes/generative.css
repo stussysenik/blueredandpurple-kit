@@ -1,0 +1,47 @@
+/* generative — the shader scenes (src/scenes.ts) become this mode's background
+   (wired in M3); chrome goes minimal over the canvas. The color law extends to
+   the WebGL layer: scenes grade to an ink/paper duotone (endpoints below). */
+
+[data-mode='generative'] {
+  --border-w: 1px;
+  --radius: 0;
+  --shadow: none;
+  --surface: transparent; /* chrome floats over the canvas */
+
+  --type-display: clamp(3rem, 8vw, 6.5rem);
+  --wght-display: 340;
+  --wght-body: 360;
+  --wght-label: 440;
+  --tracking-display: 0;
+  --tracking-label: 0.3em;
+
+  --dur: 0.5s;
+  --ease: cubic-bezier(0.22, 1, 0.36, 1);
+
+  --spot: var(--ink);
+  --spot-2: var(--ink-2);
+
+  /* duotone grade endpoints for the shader (consumed by the canvas in M3) */
+  --duotone-shadow: var(--paper);
+  --duotone-highlight: var(--ink);
+}
+
+[data-mode='generative'][data-theme='light'] {
+  --paper: #ffffff; /* pure white — also the shader's duotone shadow (paper) */
+  --paper-1: #f0f0f0; /* elevation: recessed tint separates panels from the white field */
+  --ink: #000000; /* pure black for maximum contrast */
+  --ink-1: #333333;
+  --ink-2: #666666;
+  --ink-3: #999999;
+  --line: #e0e0e0; /* divider weight against pure white */
+}
+
+[data-mode='generative'][data-theme='dark'] {
+  --paper: #000000; /* pure black */
+  --paper-1: #111111;
+  --ink: #ffffff; /* pure white for maximum contrast */
+  --ink-1: #cccccc;
+  --ink-2: #999999;
+  --ink-3: #666666;
+  --line: #222222;
+}

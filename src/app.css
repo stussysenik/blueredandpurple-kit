@@ -1,0 +1,5 @@
+/* UnoCSS directives */
+@unocss preflight;
+@unocss default;
+
+/* Fonts + base tokens + the four mode kernels are the design truth loaded globally. */

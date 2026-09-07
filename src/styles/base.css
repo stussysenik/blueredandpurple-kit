@@ -1,0 +1,57 @@
+/* Base tokens that never change with mode or theme (the two families) plus the
+   page ground. Everything else is set by the mode kernels in ./modes/*.css and
+   consumed through custom properties, so a mode switch is two attribute writes. */
+
+:root {
+  --font-display: 'Archivo', system-ui, -apple-system, sans-serif;
+  --font-mono: 'IBM Plex Mono', ui-monospace, 'SFMono-Regular', monospace;
+  --transparent: transparent;
+  --inherit: inherit;
+
+  /* ── Type ladder (body & labels). The hero/title size (--type-display) is set
+     per mode; these steps are mode-independent so every surface sizes text on
+     one ladder and nothing drops below a legible floor (~0.82rem). ──────────── */
+  --type-label: 0.82rem; /* tracked eyebrows, section indices, tags, keys, meta */
+  --type-meta: 0.95rem; /* persistent chrome nav, secondary readable text */
+  --type-body: 1.2rem; /* body copy, band leads, work descriptions */
+
+  /* ── Layout grid & spacing (the engineering register) ──────────────────────
+     One place to retune the page's rhythm. Content edges, the pinned chrome,
+     and the visible construction grid (index.astro .grid-rig) all snap to these
+     tokens, so moving one value moves the whole system together. */
+  --edge: clamp(1.4rem, 6vw, 8rem); /* page horizontal margin = grid gutter */
+  --chrome-inset: 1.4rem; /* pinned-chrome offset from the viewport edge */
+
+  /* Spacing scale — 0.4rem base step. Used by the chrome/new UI; extend freely. */
+  --space-1: 0.4rem;
+  --space-2: 0.8rem;
+  --space-3: 1.2rem;
+  --space-4: 1.8rem;
+  --space-5: 2.6rem;
+  --space-6: 4rem;
+
+  /* Construction-grid line positions. The first vertical snaps to the content
+     gutter (--edge) so display type starts on a visible grid line; the rest are
+     tunable percentages. index.astro .grid-rig reads these directly. */
+  --rig-v-1: var(--edge);
+  --rig-v-2: 20%;
+  --rig-v-3: 30%;
+  --rig-h-1: 24%;
+  --rig-h-2: 76%;
+}
+
+html {
+  scrollbar-gutter: stable;
+}
+
+body {
+  background-color: var(--paper);
+  color: var(--ink);
+  font-family: var(--font-display);
+  font-weight: var(--wght-body);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  text-rendering: optimizeLegibility;
+  /* Mode/theme is a hard swap: the palette flips the instant the wheel commits
+     `data-mode`, no crossfade. One click → immediate visual change. */
+}

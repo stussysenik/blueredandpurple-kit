@@ -1,0 +1,44 @@
+/* brutal — neo-brutalist. Structural lines, heavy grotesque display, hard
+   OFFSET shadows (never blur), Riso Orange pop. Expanded feel via weight +
+   tracking (single Archivo family, no width axis). */
+
+[data-mode='brutal'] {
+  --border-w: 3px;
+  --radius: 0;
+  --shadow: 5px 5px 0 var(--ink); /* hard offset, no blur */
+  --surface: var(--paper);
+
+  --type-display: clamp(3.2rem, 11vw, 9rem);
+  --wght-display: 800;
+  --wght-body: 480;
+  --wght-label: 600;
+  --tracking-display: -0.02em;
+  --tracking-label: 0.12em;
+
+  --dur: 0.18s;
+  --ease: cubic-bezier(0.2, 0, 0, 1);
+
+  --spot: #ff6c2f; /* Riso Orange */
+  --spot-2: var(--ink);
+
+  /* structural lines are ink-weight, not hairline */
+  --line: var(--ink);
+}
+
+[data-mode='brutal'][data-theme='light'] {
+  --paper: #ffffff;
+  --paper-1: #f0f0f0;
+  --ink: #000000;
+  --ink-1: #000000;
+  --ink-2: #333333;
+  --ink-3: #666666;
+}
+
+[data-mode='brutal'][data-theme='dark'] {
+  --paper: #000000;
+  --paper-1: #111111;
+  --ink: #ffffff;
+  --ink-1: #ffffff;
+  --ink-2: #cccccc;
+  --ink-3: #999999;
+}
